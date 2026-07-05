@@ -9,11 +9,6 @@ interface SummarizeRequestBody {
   previousSummary: string | null;
 }
 
-/**
- * Folds older turns into a compact running summary so the raw history array
- * sent on every /api/chat call stays bounded. Called by the client once the
- * conversation crosses SUMMARY_TRIGGER messages (see lib/prompt-builder.ts).
- */
 export async function POST(req: NextRequest) {
   let body: SummarizeRequestBody;
   try {

@@ -7,6 +7,8 @@ import { buildPersonaSwitchNote, SUMMARY_TRIGGER } from "@/lib/prompt-builder";
 import MessageBubble from "./MessageBubble";
 import PersonaSwitcher from "./PersonaSwitcher";
 import ChatInput from "./ChatInput";
+import ThemeToggle from "./ThemeToggle";
+import { ArrowLeft } from "lucide-react";
 
 function uid() {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -27,8 +29,16 @@ const SUGGESTED_PROMPTS: Record<PersonaId, string[]> = {
   ],
 };
 
-export default function ChatWindow() {
-  const [personaId, setPersonaId] = useState<PersonaId>("hitesh");
+interface ChatWindowProps {
+  initialPersonaId?: PersonaId;
+  onBackToLanding?: () => void;
+}
+
+export default function ChatWindow({
+  initialPersonaId = "hitesh",
+  onBackToLanding,
+}: ChatWindowProps) {
+  const [personaId, setPersonaId] = useState<PersonaId>(initialPersonaId);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [summary, setSummary] = useState<string | null>(null);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -43,8 +53,6 @@ export default function ChatWindow() {
 
   function handleSwitchPersona(newId: PersonaId) {
     if (newId === personaId || isStreaming) return;
-
-    // Only inject a switch note if there's an actual conversation to continue.
     if (messages.length > 0) {
       const note: ChatMessage = {
         id: uid(),
@@ -139,21 +147,39 @@ export default function ChatWindow() {
       <div className="ambient-glow" />
 
       <header className="sticky top-0 z-20 flex flex-col gap-4 border-b border-border bg-bg/75 px-6 py-5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-lg font-semibold tracking-tight text-text">
-            Persona Chat
-          </h1>
-          <p className="mt-0.5 text-[13px] text-muted">
-            Talking with <span className="font-medium text-accent-strong">{persona.name}</span> —{" "}
-            {persona.tagline}
-          </p>
+        <div className="flex items-center gap-3">
+          {onBackToLanding && (
+            <button
+              onClick={onBackToLanding}
+              disabled={isStreaming}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-text shadow-sm transition-all duration-200 hover:bg-surface2 disabled:cursor-not-allowed disabled:opacity-50 active:scale-95"
+              aria-label="Go back to landing page"
+            >
+              <ArrowLeft className="h-4.5 w-4.5" />
+            </button>
+          )}
+          <div>
+            <h1 className="font-display text-lg font-semibold tracking-tight text-text flex items-center gap-2">
+              Persona Chat
+              <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-accent-strong">
+                Live
+              </span>
+            </h1>
+            <p className="mt-0.5 text-[13px] text-muted">
+              Talking with <span className="font-medium text-accent-strong">{persona.name}</span> —{" "}
+              {persona.tagline}
+            </p>
+          </div>
         </div>
-        <PersonaSwitcher
-          personas={personaList}
-          activeId={personaId}
-          onSwitch={handleSwitchPersona}
-          disabled={isStreaming}
-        />
+        <div className="flex items-center gap-3">
+          <PersonaSwitcher
+            personas={personaList}
+            activeId={personaId}
+            onSwitch={handleSwitchPersona}
+            disabled={isStreaming}
+          />
+          <ThemeToggle />
+        </div>
       </header>
 
       <main
