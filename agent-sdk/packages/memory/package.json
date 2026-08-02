@@ -1,0 +1,11 @@
+{
+  "name": "@operon-sdk/memory",
+  "version": "1.0.0",
+  "description": "File and SQLite memory adapters and session stores for Operon SDK",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "@operon-sdk/core": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@operon-sdk/core",
+  "version": "1.0.0",
+  "description": "Core agent runtime, loop, tool runner, guardrails, memory interfaces, and event system for Operon AI",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "zod": "^3.22.4"
+  }
+}

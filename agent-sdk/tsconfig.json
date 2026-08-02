@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@operon-sdk/core": ["./packages/core/src/index.ts"],
+      "@operon-sdk/openai": ["./packages/openai/src/index.ts"],
+      "@operon-sdk/google": ["./packages/google/src/index.ts"],
+      "@operon-sdk/memory": ["./packages/memory/src/index.ts"],
+      "@operon-sdk/otel": ["./packages/otel/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*", "examples/src/**/*", "smoke-test/src/**/*"]
+}

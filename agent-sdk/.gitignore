@@ -1,0 +1,8 @@
+node_modules
+*.sqlite
+*.sqlite-journal
+temp_smoke_test_files
+operon_memory.json
+operon_sessions
+dist
+.DS_Store

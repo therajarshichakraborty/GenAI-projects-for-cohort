@@ -1,0 +1,134 @@
+<!-- Interactive documentation portal for Operon AI Agent SDK -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operon-SDK | Production AI Agent Framework for Bun & TypeScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      Operon-SDK <span>v1.0.0</span>
+    </div>
+    <nav>
+      <a data-tab="tab-overview" class="active">Overview</a>
+      <a data-tab="tab-quickstart">Quickstart</a>
+      <a data-tab="tab-features">Features</a>
+      <a data-tab="tab-pitch">YC Startup Pitch</a>
+      <a data-tab="tab-demo">Live Simulator</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>The Deterministic AI Agent SDK</h1>
+    <p>Build production-ready, multi-agent systems with explicit loops, safety guardrails, typed handoffs, and Bun runtime performance using OpenAI and Gemini.</p>
+    <div class="cta-group">
+      <button class="btn btn-primary" onclick="document.querySelector('[data-tab=tab-quickstart]').click()">Get Started</button>
+      <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tab-pitch]').click()">Read YC Pitch</button>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <div id="tab-overview" class="tab-content active">
+      <div class="grid">
+        <div class="card">
+          <h3>⚡ Bun Runtime Native</h3>
+          <p>Built from scratch for Bun & TypeScript with ultra-fast execution, zero unnecessary dependencies, and built-in SQLite persistence.</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ Multi-Tier Guardrails</h3>
+          <p>Enforce pre-flight input sanitization, post-flight output censorship, and tool argument validation with human approval hooks.</p>
+        </div>
+        <div class="card">
+          <h3>🔄 Multi-Agent Handoffs</h3>
+          <p>First-class agent delegation with state preservation and guaranteed infinite handoff loop detection.</p>
+        </div>
+        <div class="card">
+          <h3>🔧 Provider Abstraction</h3>
+          <p>Seamlessly target OpenAI (gpt-4o) and Google Gemini (gemini-2.5-flash) with unified tool calling formats.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-quickstart" class="tab-content">
+      <h2>Quickstart Guide</h2>
+      <p>Install Operon-SDK via npm or bun:</p>
+      <pre class="code-block"><code>bun add @operon-sdk/core @operon-sdk/openai zod</code></pre>
+      <h3>Building your first Agent</h3>
+      <pre class="code-block"><code>import { createAgent, tool } from "@operon-sdk/core";
+import { openai } from "@operon-sdk/openai";
+import { z } from "zod";
+
+const weatherTool = tool({
+  name: "get_weather",
+  description: "Fetch weather report for a city",
+  schema: z.object({ city: z.string() }),
+  execute: async ({ city }) => ({ city, temp: "24C", condition: "Sunny" }),
+});
+
+const agent = createAgent({
+  name: "WeatherAgent",
+  instructions: "Answer weather queries accurately using tools.",
+  model: openai("gpt-4o"),
+  tools: { get_weather: weatherTool },
+});
+
+const result = await agent.run("What's the weather in Tokyo?");
+console.log(result.output);</code></pre>
+    </div>
+
+    <div id="tab-features" class="tab-content">
+      <h2>Core Architecture & Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Structured Output Auto-Repair</h3>
+          <p>Enforces Zod response schemas. If the model emits invalid JSON, Operon-SDK automatically feeds the validation error back to the model for corrective retry.</p>
+        </div>
+        <div class="card">
+          <h3>OpenTelemetry Tracing</h3>
+          <p>Export granular run traces to any OTLP collector with timing, token usage, step-by-step tool execution, and span attributes.</p>
+        </div>
+        <div class="card">
+          <h3>Stateful Sessions & Storage</h3>
+          <p>Clean storage abstraction supporting InMemory, File-based, and native SQLite memory & session persistence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-pitch" class="tab-content">
+      <h2>Y-Combinator Style Startup Pitch</h2>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>Target User</h3>
+        <p>Software engineers, AI developers, and tech leads building production enterprise AI workflows requiring deterministic reliability, safety guardrails, and auditability.</p>
+      </div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>The Problem</h3>
+        <p>Existing AI agent frameworks are bloatware: they suffer from non-deterministic execution loops, lack typed handoff controls, obscure state transitions, and fail silently in production environments.</p>
+      </div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>The Operon-SDK Solution</h3>
+        <p>Operon-SDK provides an open-source, lightweight, Bun-native agent SDK that enforces explicit runtime state, typed multi-agent handoffs with cycle protection, and comprehensive input/output safety guardrails.</p>
+      </div>
+    </div>
+
+    <div id="tab-demo" class="tab-content">
+      <h2>Live Agent Execution Simulator</h2>
+      <div class="interactive-demo">
+        <p>Simulate an Operon agent runtime loop with tool calls, guardrails, and telemetry:</p>
+        <button id="run-sim-btn" class="btn btn-primary" style="margin-top: 1rem;">Run Agent Loop</button>
+        <pre id="sim-output" class="sim-output">Click "Run Agent Loop" to start simulation...</pre>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

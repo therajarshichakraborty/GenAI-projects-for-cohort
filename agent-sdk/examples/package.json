@@ -1,0 +1,20 @@
+{
+  "name": "@operon-sdk/examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "quickstart": "bun run src/01-quickstart.ts",
+    "handoffs": "bun run src/02-handoffs.ts",
+    "guardrails": "bun run src/03-guardrails.ts",
+    "structured-output": "bun run src/04-structured-output.ts",
+    "streaming": "bun run src/05-streaming-events.ts"
+  },
+  "dependencies": {
+    "@operon-sdk/core": "workspace:*",
+    "@operon-sdk/openai": "workspace:*",
+    "@operon-sdk/google": "workspace:*",
+    "@operon-sdk/memory": "workspace:*",
+    "@operon-sdk/otel": "workspace:*",
+    "zod": "^3.22.4"
+  }
+}

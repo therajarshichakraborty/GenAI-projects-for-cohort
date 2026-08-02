@@ -1,0 +1,14 @@
+{
+  "name": "@operon-sdk/smoke-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun run src/run.ts && bun run src/run-extensions.ts"
+  },
+  "dependencies": {
+    "@operon-sdk/core": "workspace:*",
+    "@operon-sdk/memory": "workspace:*",
+    "@operon-sdk/otel": "workspace:*",
+    "zod": "^3.22.4"
+  }
+}

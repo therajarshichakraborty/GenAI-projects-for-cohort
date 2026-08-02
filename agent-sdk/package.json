@@ -1,0 +1,21 @@
+{
+  "name": "operon-sdk-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples",
+    "smoke-test"
+  ],
+  "scripts": {
+    "build": "bun build packages/core/src/index.ts packages/openai/src/index.ts packages/google/src/index.ts packages/memory/src/index.ts packages/otel/src/index.ts",
+    "test": "bun run smoke-test/src/run.ts && bun run smoke-test/src/run-extensions.ts",
+    "test:core": "bun run smoke-test/src/run.ts",
+    "test:ext": "bun run smoke-test/src/run-extensions.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "zod": "^3.22.4"
+  }
+}
