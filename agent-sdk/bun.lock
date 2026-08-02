@@ -1,0 +1,94 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "operon-sdk-monorepo",
+      "devDependencies": {
+        "@types/node": "^20.11.0",
+        "typescript": "^5.3.3",
+        "zod": "^3.22.4",
+      },
+    },
+    "examples": {
+      "name": "@operon-sdk/examples",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+        "@operon-sdk/google": "workspace:*",
+        "@operon-sdk/memory": "workspace:*",
+        "@operon-sdk/openai": "workspace:*",
+        "@operon-sdk/otel": "workspace:*",
+        "zod": "^3.22.4",
+      },
+    },
+    "packages/core": {
+      "name": "@operon-sdk/core",
+      "version": "1.0.0",
+      "dependencies": {
+        "zod": "^3.22.4",
+      },
+    },
+    "packages/google": {
+      "name": "@operon-sdk/google",
+      "version": "1.0.0",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+        "zod": "^3.22.4",
+      },
+    },
+    "packages/memory": {
+      "name": "@operon-sdk/memory",
+      "version": "1.0.0",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+      },
+    },
+    "packages/openai": {
+      "name": "@operon-sdk/openai",
+      "version": "1.0.0",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+        "zod": "^3.22.4",
+      },
+    },
+    "packages/otel": {
+      "name": "@operon-sdk/otel",
+      "version": "1.0.0",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+      },
+    },
+    "smoke-test": {
+      "name": "@operon-sdk/smoke-test",
+      "dependencies": {
+        "@operon-sdk/core": "workspace:*",
+        "@operon-sdk/memory": "workspace:*",
+        "@operon-sdk/otel": "workspace:*",
+        "zod": "^3.22.4",
+      },
+    },
+  },
+  "packages": {
+    "@operon-sdk/core": ["@operon-sdk/core@workspace:packages/core"],
+
+    "@operon-sdk/examples": ["@operon-sdk/examples@workspace:examples"],
+
+    "@operon-sdk/google": ["@operon-sdk/google@workspace:packages/google"],
+
+    "@operon-sdk/memory": ["@operon-sdk/memory@workspace:packages/memory"],
+
+    "@operon-sdk/openai": ["@operon-sdk/openai@workspace:packages/openai"],
+
+    "@operon-sdk/otel": ["@operon-sdk/otel@workspace:packages/otel"],
+
+    "@operon-sdk/smoke-test": ["@operon-sdk/smoke-test@workspace:smoke-test"],
+
+    "@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+
+    "zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
+  }
+}
