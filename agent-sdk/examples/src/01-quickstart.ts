@@ -3,6 +3,7 @@
 import { createAgent, tool } from "@operon-sdk/core";
 import { openai } from "@operon-sdk/openai";
 import { z } from "zod";
+import "dotenv/config";
 
 const weatherTool = tool({
   name: "get_weather",
@@ -23,3 +24,11 @@ const assistant = createAgent({
 });
 
 console.log("Created agent:", assistant.name);
+
+if (process.env.OPENAI_API_KEY) {
+  console.log("Running agent: 'What's the weather in Tokyo?'");
+  const result = await assistant.run("What's the weather in Tokyo?");
+  console.log("Output:\n", result.output);
+} else {
+  console.log("\n[TIP] Set OPENAI_API_KEY in your .env file to execute this agent.");
+}

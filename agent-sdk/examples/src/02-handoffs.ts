@@ -2,6 +2,7 @@
 
 import { createAgent, createHandoffTool } from "@operon-sdk/core";
 import { gemini } from "@operon-sdk/google";
+import "dotenv/config";
 
 const billingAgent = createAgent({
   name: "BillingAgent",
@@ -19,3 +20,12 @@ const triageAgent = createAgent({
 });
 
 console.log("Created multi-agent handoff pair:", triageAgent.name, "->", billingAgent.name);
+
+if (process.env.OPENAI_API_KEY) {
+  console.log("Running triage agent with: 'Please refund my last invoice'");
+  const result = await triageAgent.run("Please refund my last invoice");
+  console.log("Final Agent:", result.finalAgentName);
+  console.log("Output:\n", result.output);
+} else {
+  console.log("\n[TIP] Set GEMINI_API_KEY in your .env file to execute this agent.");
+}
