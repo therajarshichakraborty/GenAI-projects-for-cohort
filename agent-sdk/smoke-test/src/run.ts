@@ -459,7 +459,7 @@ async function runCoreTests() {
     const agent = createAgent({ instructions: "Session agent", model: mock, sessionStore: store });
     await agent.run("Turn 1", { sessionId: "s_001" });
     const res2 = await agent.run("Turn 2", { sessionId: "s_001" });
-    assert(res2.output.includes("Messages count: 5"), "Assertion 19 failed: session context history");
+    assert(res2.messages.length === 5 && res2.output.includes("Messages count: 4"), "Assertion 19 failed: session context history");
     passedCount++;
   }
 

@@ -8,7 +8,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": ".",
+    "baseUrl": "./",
     "paths": {
       "@operon-sdk/core": ["./packages/core/src/index.ts"],
       "@operon-sdk/openai": ["./packages/openai/src/index.ts"],
