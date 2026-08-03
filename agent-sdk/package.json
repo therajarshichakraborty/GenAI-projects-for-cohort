@@ -8,15 +8,17 @@
     "smoke-test"
   ],
   "scripts": {
-    "build": "tsc --outDir dist",
+    "build": "bun build packages/core/src/index.ts --outdir packages/core/dist --target node && bun build packages/openai/src/index.ts --outdir packages/openai/dist --target node && bun build packages/google/src/index.ts --outdir packages/google/dist --target node && bun build packages/memory/src/index.ts --outdir packages/memory/dist --target node && bun build packages/otel/src/index.ts --outdir packages/otel/dist --target node && tsc --declaration --emitDeclarationOnly",
     "test": "tsx smoke-test/src/run.ts && tsx smoke-test/src/run-extensions.ts",
     "test:core": "tsx smoke-test/src/run.ts",
-    "test:ext": "tsx smoke-test/src/run-extensions.ts"
+    "test:ext": "tsx smoke-test/src/run-extensions.ts",
+    "test:demo": "tsx test/index.ts"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.11",
     "@types/node": "^20.11.0",
     "typescript": "^5.3.3",
+    "dotenv": "^16.4.5",
     "tsx": "^4.19.1",
     "zod": "^3.22.4"
   }

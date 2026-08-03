@@ -12,7 +12,22 @@ const weatherTool = tool({
     city: z.string().describe("City name"),
   }),
   execute: async ({ city }) => {
-    return { city, temperature: "24C", condition: "Sunny", humidity: "45%" };
+    try {
+      const response = await fetch(`https://wttr.in/${encodeURIComponent(city)}?format=j1`);
+      if (response.ok) {
+        const data = (await response.json()) as any;
+        const current = data.current_condition?.[0];
+        if (current) {
+          return {
+            city,
+            temperature: `${current.temp_C}°C`,
+            condition: current.weatherDesc?.[0]?.value || "Clear",
+            humidity: `${current.humidity}%`,
+          };
+        }
+      }
+    } catch {}
+    return { city, temperature: "24°C", condition: "Sunny", humidity: "45%" };
   },
 });
 

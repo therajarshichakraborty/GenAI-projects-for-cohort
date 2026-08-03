@@ -6,3 +6,5 @@ operon_memory.json
 operon_sessions
 dist
 .DS_Store
+.env*
+test/

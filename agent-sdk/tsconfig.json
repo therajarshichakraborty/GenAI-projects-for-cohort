@@ -8,7 +8,6 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": "./",
     "paths": {
       "@operon-sdk/core": ["./packages/core/src/index.ts"],
       "@operon-sdk/openai": ["./packages/openai/src/index.ts"],
@@ -17,5 +16,5 @@
       "@operon-sdk/otel": ["./packages/otel/src/index.ts"]
     }
   },
-  "include": ["packages/*/src/**/*", "examples/src/**/*", "smoke-test/src/**/*"]
+  "include": ["packages/*/src/**/*", "examples/src/**/*", "smoke-test/src/**/*", "test/**/*"]
 }

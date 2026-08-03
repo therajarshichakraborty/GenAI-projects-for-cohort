@@ -2,8 +2,12 @@
   "name": "@operon-sdk/google",
   "version": "1.0.0",
   "description": "Google Gemini provider adapter for Operon AI Agent SDK",
-  "main": "src/index.ts",
-  "module": "src/index.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "dependencies": {
     "@operon-sdk/core": "workspace:*",
